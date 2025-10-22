@@ -1,0 +1,143 @@
+#!/bin/bash
+
+start() {
+  welcome
+  requestUserName
+  requestGender
+  requestSalaryExpectation
+  requestAge
+  showPositions
+  showUserInformation
+}
+
+resolvePosition() {
+  case "$1" in
+  1) echo "Cartógrafo" ;;
+  2) echo "Assistente S." ;;
+  3) echo "Psicólogo" ;;
+  4) echo "Atendente" ;;
+  5) echo "Secretária B." ;;
+  6) echo "Geólogo" ;;
+  esac
+}
+
+showUserInformation() {
+
+  echo "+-----------------------------------+"
+  echo "|              Sua Ficha            |"
+  echo "+-----------------------------------+"
+  echo " 🗃️ => Seu Nome: $name"
+  echo " 👷🏻 => Sua Profissão  $(resolvePosition "$position")"
+  echo " 📆 => Data atual: $(date +"%d/%m/%Y")"
+  echo " 🎂 => Sua Idade: $age anos"
+  echo " 🤑 => Sua Pretensão Salarial: $salary"
+  echo "+-----------------------------------+"
+}
+
+welcome() {
+  echo "🤓 Bem-vindo ao sistema de seleção de profissões!"
+}
+
+requestUserName() {
+  echo -n "Digite seu nome: "
+  read name
+  if [ -z "$name" ]; then
+    echo "O nome não pode ser vazio. Por favor, digite seu nome."
+    requestUserName
+  fi
+  #verify name is only letters and spaces
+  if ! [[ "$name" =~ ^[a-zA-Z]+$ ]]; then
+    echo "O nome deve conter apenas letras e espaços. Por favor, digite seu nome."
+    requestUserName
+  fi
+}
+
+requestSalaryExpectation() {
+  echo -n "Qual é sua pretensão salarial: "
+  read salary
+  #verify salary is null
+  if [ -z "$salary" ]; then
+    echo "A pretensão salarial não pode ser vazia. Por favor, digite sua pretensão salarial."
+    requestSalaryExpectation
+  fi
+  #verify salary is a number aceppting decimal numbers
+  if ! [[ "$salary" =~ ^[0-9]+([.][0-9]+)?$ ]]; then
+    echo "A pretensão salarial deve ser um número válido. Por favor, digite sua pretensão salarial."
+    requestSalaryExpectation
+  fi
+  #verify salary is bigger than 0
+  if (($(echo "$salary <= 0"))); then
+    echo "A pretensão salarial deve ser maior que 0. Por favor, digite sua pretensão salarial."
+    requestSalaryExpectation
+  fi
+}
+requestAge() {
+  echo "Qual é sua idade? "
+  echo -n "Minha idade é: "
+  read age
+  #verify age is null
+  if [ -z "$age" ]; then
+    echo "A idade não pode ser vazia. Por favor, digite sua idade."
+    requestAge
+  fi
+  #verify age is a number and is a positive integer
+  if ! [[ "$age" =~ ^[0-9]+$ ]]; then
+    echo "A idade deve ser um número inteiro positivo. Por favor, digite sua idade."
+    requestAge
+  fi
+  #age must be bigger than 17
+  if [ "$age" -le 17 ]; then
+    echo "A idade deve ser maior que 17 anos. Por favor, digite sua idade."
+    requestAge
+  fi
+}
+
+requestGender() {
+  echo "+--------------------+"
+  echo "| Escolha o seu sexo |"
+  echo "+--------------------+"
+  echo "| Número |   Nome    |"
+  echo "+--------------------+"
+  echo "|    1   |  Mulher👩🏻 |"
+  echo "|    2   |  Homem🧔🏻  |"
+  echo "+--------------------+"
+  echo -n "Opção: "
+  read gender
+  #verify gender is null
+  if [ -z "$gender" ]; then
+    echo "Opção inválida. Por favor, escolha 1 ou 2."
+    requestGender
+  fi
+  if [ $gender != "1" ] && [ $gender != "2" ]; then
+    echo "Opção inválida. Por favor, escolha 1 ou 2."
+    requestGender
+  fi
+}
+showPositions() {
+  echo "+------------------------ +"
+  echo "| Escolha a sua profissão |"
+  echo "+-------------------------+"
+  echo "| Número |      Nome      |"
+  echo "+-------------------------+"
+  echo "|   1    |  Cartógrafo    |"
+  echo "|   2    |  Assistente S. |"
+  echo "|   3    |  Psicólogo     |"
+  echo "|   4    |  Atendente     |"
+  echo "|   5    |  Secretária B. |"
+  echo "|   6    |  Geólogo       |"
+  echo "+-------------------------+"
+
+  echo -n "Minha profissão é (Número): "
+  read position
+  #verify position is null
+  if [ -z "$position" ]; then
+    echo "Opção inválida. Por favor, escolha um número entre 1 e 6."
+    showPositions
+  fi
+  if ! [[ "$position" =~ ^[1-6]$ ]]; then
+    echo "Opção inválida. Por favor, escolha um número entre 1 e 6."
+    showPositions
+  fi
+}
+
+start

@@ -1,0 +1,141 @@
+#!/usr/bin/env bash
+
+# Apagando os antigos para criar os novos
+rm -rf novo1.txt novo2.txt novo3.txt novo4.txt novo5.txt
+
+# Verifica se os arquivos existem, senão cria com vi
+for i in 1 2 3; do
+  if [ ! -f "arq${i}.txt" ]; then
+    echo "Arquivo arq${i}.txt não encontrado."
+    echo "Abra o editor e insira o conteúdo solicitado."
+    vi "arq${i}.txt"
+  fi
+done
+
+# 1) Gerar novo arquivo com DDD, telefone e estado
+cut -d ';' -f 5 arq3.txt > c5.txt
+cut -d ';' -f 1 arq3.txt > c1.txt
+cut -d ';' -f 3 arq3.txt > c3.txt
+paste -d ';' c5.txt c1.txt c3.txt > novo1.txt
+rm -rf c5.txt c1.txt c3.txt
+echo "Gerado novo1.txt (DDD, telefone e estado)."
+
+# 2) Gerar novo arquivo com cidades 4,5,6 e 7
+sed -n '4,7p' arq2.txt > novo2.txt
+echo "Gerado novo2.txt (cidades 4 a 7)."
+
+# 3) Gerar novo arquivo com nomes em maiúsculo
+tr '[:lower:]' '[:upper:]' < arq1.txt > novo3.txt
+echo "Gerado novo3.txt (nomes em maiúsculo)."
+
+# 4) Gerar novo arquivo sem linhas repetidas (arq2 precisa ter repetições)
+sort arq2.txt > ordenado.txt
+uniq ordenado.txt > novo4.txt
+rm -rf ordenado.txt
+echo "Gerado novo4.txt (sem linhas repetidas)."
+
+# 5) Juntar arq1 e arq2 em um novo arquivo
+paste -d ';' arq1.txt arq2.txt > novo5.txt
+echo "Gerado novo5.txt (junção de arq1 e arq2)."
+
+echo
+echo "===== Todos os novos arquivos foram gerados com sucesso ====="
+
+ls -l novo*.txt
+
+show_menu() {
+  echo
+  echo
+  echo "┌─────────────────────────────────────────────┐"
+  echo "│              Menu de Opções                 │"
+  echo "└─────────────────────────────────────────────┘"
+  echo "1 - Exibir conteúdo do arq1.txt"
+  echo "2 - Exibir conteúdo do arq2.txt"
+  echo "3 - Exibir conteúdo do arq3.txt"
+  echo "4 - Exibir conteúdo do novo1.txt"
+  echo "5 - Exibir conteúdo do novo2.txt"
+  echo "6 - Exibir conteúdo do novo3.txt"
+  echo "7 - Exibir conteúdo do novo4.txt"
+  echo "8 - Exibir conteúdo do novo5.txt"
+  echo "9 - Sair"
+  echo "Selecione uma opção: "
+}
+
+while true; do
+  show_menu
+  read -n 1 opcao
+  case $opcao in
+    1)
+      clear
+      echo "┌───────────────────────────────┐"
+      echo "│ Esse é o conteúdo do arq1.txt │"
+      echo "│ Nomes                         │"
+      echo "└───────────────────────────────┘"
+      cat arq1.txt
+      ;;
+    2)
+      clear
+      echo "┌───────────────────────────────┐"
+      echo "│ Esse é o conteúdo do arq2.txt │"
+      echo "│ Cidades                       │"
+      echo "└───────────────────────────────┘"
+      cat arq2.txt
+      ;;
+    3)
+      clear
+      echo "┌────────────────────────────────┐"
+      echo "│ Esse é o conteúdo do arq3.txt  │"
+      echo "│ Telefone, DDD, estado e região │"
+      echo "└────────────────────────────────┘"
+      cat arq3.txt
+      ;;
+    4)
+      clear
+      echo "┌────────────────────────────────┐"
+      echo "│ Esse é o conteúdo do novo1.txt │"
+      echo "│ DDD, telefone e estado         │"
+      echo "└────────────────────────────────┘"
+      cat novo1.txt
+      ;;
+    5)
+      clear
+      echo "┌────────────────────────────────┐"
+      echo "│ Esse é o conteúdo do novo2.txt │"
+      echo "│ Cidades 4, 5, 6 e 7            │"
+      echo "└────────────────────────────────┘"
+      cat novo2.txt
+      ;;
+    6)
+      clear
+      echo "┌────────────────────────────────┐"
+      echo "│ Esse é o conteúdo do novo3.txt │"
+      echo "│ Nomes em maiúsculo            │"
+      echo "└────────────────────────────────┘"
+      cat novo3.txt
+      ;;
+    7)
+      clear
+      echo "┌────────────────────────────────┐"
+      echo "│ Esse é o conteúdo do novo4.txt │"
+      echo "│ Sem linhas repetidas           │"
+      echo "└────────────────────────────────┘"
+      cat novo4.txt
+      ;;
+    8)
+      clear
+      echo "┌────────────────────────────────┐"
+      echo "│ Esse é o conteúdo do novo5.txt │"
+      echo "│ Juntando arq1 e arq2           │"
+      echo "└────────────────────────────────┘"
+      cat novo5.txt
+      ;;
+    9)
+      echo "Encerrando script..."
+      break
+      ;;
+    *)
+      clear
+      echo "Opção inválida. Por favor, selecione uma opção válida."
+      ;;
+  esac
+done
